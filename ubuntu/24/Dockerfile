@@ -1,4 +1,4 @@
-FROM eclipse-temurin:21.0.8_9-jdk-noble
+FROM eclipse-temurin:21.0.13.1_2-jdk-noble
 LABEL org.opencontainers.image.authors="luca.milanesio@gmail.com"
 
 # Add Gerrit packages repository
@@ -18,7 +18,7 @@ ADD entrypoint.sh /
 # hence it is the only extra step that had to be added
 RUN update-alternatives --install /usr/bin/java java $(which java) 2222 && \
     apt-get -y upgrade && \
-    apt-get -y install gerrit=3.13.11-2 && \
+    apt-get -y install gerrit=3.13.11-5 && \
     apt-mark hold gerrit && \
     /entrypoint.sh init && \
     bash -c 'rm -f /var/gerrit/etc/{ssh,secure}* && rm -Rf /var/gerrit/{static,index,logs,data,index,cache,git,db,tmp}/*' && \
