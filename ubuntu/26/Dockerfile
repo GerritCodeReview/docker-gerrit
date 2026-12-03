@@ -1,4 +1,4 @@
-FROM eclipse-temurin:25.0.5_8-jdk-resolute
+FROM eclipse-temurin:25.0.5.1_2-jdk-resolute
 LABEL org.opencontainers.image.authors="luca.milanesio@gmail.com"
 
 # Add Gerrit packages repository
@@ -17,7 +17,7 @@ ADD entrypoint.sh /
 
 RUN apt-get -y upgrade && \
     apt-get -y install openjdk-25-jdk && \
-    apt-get -y install gerrit=3.15.0-2 && \
+    apt-get -y install gerrit=3.15.0-3 && \
     apt-mark hold gerrit && \
     /entrypoint.sh init && \
     bash -c 'rm -f /var/gerrit/etc/{ssh,secure}* && rm -Rf /var/gerrit/{static,index,logs,data,index,cache,git,db,tmp}/*' && \
