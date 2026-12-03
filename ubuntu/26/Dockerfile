@@ -1,4 +1,8 @@
+<<<<<<< HEAD:ubuntu/26/Dockerfile
 FROM eclipse-temurin:25.0.5_8-jdk-resolute
+=======
+FROM eclipse-temurin:21.0.13.1_2-jdk-noble
+>>>>>>> stable-3.14:ubuntu/24/Dockerfile
 LABEL org.opencontainers.image.authors="luca.milanesio@gmail.com"
 
 # Add Gerrit packages repository
